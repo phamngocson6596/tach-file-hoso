@@ -3,7 +3,7 @@
 #   TachVanBan-KhongCanCai.zip   bản giải nén là chạy
 # (tên không kèm phiên bản -> link .../releases/latest/download/TachVanBan-CaiDat.exe luôn trỏ bản mới nhất)
 # - Mỗi khi bấm "Publish release" trên GitHub: đóng gói, tự kiểm tra, rồi đính 2 file vào release đó.
-# - Hoặc chạy tay: tab Actions -> "Đóng gói bản Windows" -> Run workflow (file nằm ở mục Artifacts).
+# - Hoặc chạy tay: tab Actions -> "Đóng gói bản Windows" -> Run workflow (file nằm ở mục Artifacts, giữ 3 ngày).
 name: Đóng gói bản Windows
 
 on:
@@ -51,6 +51,8 @@ jobs:
           name: TachVanBan-CaiDat
           path: dist/TachVanBan-CaiDat.exe
           compression-level: 0
+          # Bản chính thức đã nằm ở Releases; artifact chỉ để tải thử, tự xoá sau 3 ngày cho đỡ tốn dung lượng Actions
+          retention-days: 3
 
       - name: Lưu bản zip
         uses: actions/upload-artifact@v4
@@ -58,6 +60,8 @@ jobs:
           name: TachVanBan-KhongCanCai
           path: dist/TachVanBan-KhongCanCai.zip
           compression-level: 0
+          # Bản chính thức đã nằm ở Releases; artifact chỉ để tải thử, tự xoá sau 3 ngày cho đỡ tốn dung lượng Actions
+          retention-days: 3
 
       - name: Đính kèm vào release
         if: github.event_name == 'release'
